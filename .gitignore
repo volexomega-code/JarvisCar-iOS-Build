@@ -1,0 +1,21 @@
+# Python / Asset Ingestion
+.venv/
+__pycache__/
+*.pyc
+
+# Private / Generated Audio Recordings (keep outside git)
+generated/audio/
+*.mp3
+*.m4a
+*.wav
+*.flac
+*.ogg
+
+# Xcode / iOS Build Artifacts
+.build/
+DerivedData/
+*.ipa
+*.xcarchive
+*.xcuserstate
+xcuserdata/
+.DS_Store
