@@ -6,7 +6,6 @@ options:
 settings:
   base:
     SWIFT_VERSION: "5.9"
-    PRODUCT_NAME: JarvisCar
     MARKETING_VERSION: "1.0.0"
     CURRENT_PROJECT_VERSION: "1"
     DEVELOPMENT_LANGUAGE: en
@@ -26,6 +25,7 @@ targets:
       path: JarvisCar/Info.plist
     settings:
       base:
+        PRODUCT_NAME: JarvisCar
         CODE_SIGNING_ALLOWED: "NO"
         CODE_SIGNING_REQUIRED: "NO"
   JarvisCarTests:
@@ -38,5 +38,7 @@ targets:
       - target: JarvisCar
     settings:
       base:
+        PRODUCT_NAME: JarvisCarTests
+        PRODUCT_MODULE_NAME: JarvisCarTests
         CODE_SIGNING_ALLOWED: "NO"
         CODE_SIGNING_REQUIRED: "NO"
