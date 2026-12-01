@@ -114,6 +114,7 @@ public final class ConnectionCoordinator: ObservableObject {
             return
         }
 
+        try? AVAudioSession.sharedInstance().setCategory(.playback, mode: .spokenAudio, options: [.duckOthers, .interruptSpokenAudioAndMixWithOthers])
         let eligibility = routeMonitor.evaluate(enrolledNames: store.settings.enrolledVehicleNames)
         if eligibility.isTrustedVehicleRoute {
             routeLabel = eligibility.displayLabel
@@ -143,6 +144,7 @@ public final class ConnectionCoordinator: ObservableObject {
     }
 
     private func confirmRouteAndActivate() {
+        try? AVAudioSession.sharedInstance().setCategory(.playback, mode: .spokenAudio, options: [.duckOthers, .interruptSpokenAudioAndMixWithOthers])
         let eligibility = routeMonitor.evaluate(enrolledNames: store.settings.enrolledVehicleNames)
         guard eligibility.isTrustedVehicleRoute else {
             phase = .disconnected

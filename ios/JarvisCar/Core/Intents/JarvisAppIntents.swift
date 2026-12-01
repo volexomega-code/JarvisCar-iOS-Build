@@ -11,6 +11,7 @@ public struct StartVehicleSessionIntent: AppIntent {
     @MainActor
     public func perform() async throws -> some IntentResult {
         JarvisAppRuntime.shared.coordinator.triggerCandidateFromShortcut()
+        try? await Task.sleep(nanoseconds: 5_000_000_000)
         return .result()
     }
 }
