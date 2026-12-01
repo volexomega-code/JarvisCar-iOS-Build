@@ -1,0 +1,44 @@
+name: JarvisCar
+options:
+  bundleIdPrefix: com.osama.jarviscar
+  deploymentTarget:
+    iOS: "17.0"
+settings:
+  base:
+    SWIFT_VERSION: "5.9"
+    MARKETING_VERSION: "1.0.0"
+    CURRENT_PROJECT_VERSION: "1"
+    DEVELOPMENT_LANGUAGE: en
+targets:
+  JarvisCar:
+    type: application
+    platform: iOS
+    deploymentTarget: "17.0"
+    sources:
+      - path: JarvisCar
+        excludes:
+          - "**/*.plist"
+    resources:
+      - path: Resources
+        optional: true
+    info:
+      path: JarvisCar/Info.plist
+    settings:
+      base:
+        PRODUCT_NAME: JarvisCar
+        CODE_SIGNING_ALLOWED: "NO"
+        CODE_SIGNING_REQUIRED: "NO"
+  JarvisCarTests:
+    type: bundle.unit-test
+    platform: iOS
+    deploymentTarget: "17.0"
+    sources:
+      - path: JarvisCarTests
+    dependencies:
+      - target: JarvisCar
+    settings:
+      base:
+        PRODUCT_NAME: JarvisCarTests
+        PRODUCT_MODULE_NAME: JarvisCarTests
+        CODE_SIGNING_ALLOWED: "NO"
+        CODE_SIGNING_REQUIRED: "NO"
